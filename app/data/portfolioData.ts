@@ -11,20 +11,30 @@ export const SECTION_IDS = {
 /** Lista de tecnologias (sem tradução) */
 export const SKILLS_LIST = [
   "React",
-  "React Native",
   "Next.js",
-  "NestJS",
+  "React Native",
   "TypeScript",
+  "JavaScript",
+  "Redux",
   "Node.js",
-  "Kotlin",
-  "Swift",
+  "NestJS",
+  "Fastify",
+  "REST APIs",
+  "GraphQL",
   "PostgreSQL",
   "Prisma",
+  "Kotlin",
+  "Swift",
   "AWS",
-  "CI/CD",
-  "SSL Pinning",
-  "CodePush",
+  "Kubernetes",
   "GitHub Actions",
+  "CI/CD",
+  "EAS Build",
+  "CodePush",
+  "VTEX IO",
+  "SSL Pinning",
+  "OWASP MASVS",
+  "WebAuthn",
 ] as const;
 
 /** Tags por experiência (não traduzidas) */
@@ -33,14 +43,17 @@ export const EXPERIENCE_TAGS = {
     "React Native",
     "Next.js",
     "TypeScript",
+    "Node.js",
     "NestJS",
-    "AWS",
     "Kotlin",
     "Swift",
-    "Prisma",
+    "WebAuthn",
+    "OWASP MASVS",
     "PostgreSQL",
   ],
-  cigam: ["React", "TypeScript", "Redux", "REST APIs", "Styled Components", "Figma"],
+  cigam: ["React", "TypeScript", "Redux", "REST APIs", "GraphQL", "CI/CD"],
+  codeby: ["VTEX IO", "React", "TypeScript", "Jest", "REST APIs"],
+  allnftshop: ["AWS", "Kubernetes", "EC2", "S3", "CloudFront", "CI/CD", "Route 53"],
 } as const;
 
 /** Links de contato externos */
@@ -66,9 +79,9 @@ export function buildNavLinks(t: TranslationLocale) {
 export function buildStats(t: TranslationLocale) {
   return [
     { value: "5+", label: t.stats.years },
-    { value: "3", label: t.stats.apps },
-    { value: "3", label: t.stats.dashboards },
-    { value: "Full", label: t.stats.stack },
+    { value: "30k+", label: t.stats.activeUsers },
+    { value: "50k+", label: t.stats.downloads },
+    { value: "120k+", label: t.stats.concurrent },
   ];
 }
 
@@ -76,7 +89,7 @@ export function buildExperiences(t: TranslationLocale) {
   return [
     {
       company: "Grupo Ica",
-      role: "Front-End Developer",
+      role: t.experience.ica.role,
       period: t.experience.ica.period,
       location: t.experience.ica.location,
       highlights: [t.experience.ica.h1, t.experience.ica.h2, t.experience.ica.h3, t.experience.ica.h4],
@@ -84,11 +97,32 @@ export function buildExperiences(t: TranslationLocale) {
     },
     {
       company: "CIGAM Software de Gestão",
-      role: "Front-End Developer",
+      role: t.experience.cigam.role,
       period: t.experience.cigam.period,
       location: t.experience.cigam.location,
       highlights: [t.experience.cigam.h1, t.experience.cigam.h2, t.experience.cigam.h3],
       tags: [...EXPERIENCE_TAGS.cigam],
+    },
+    {
+      company: "Codeby",
+      role: t.experience.codeby.role,
+      period: t.experience.codeby.period,
+      location: t.experience.codeby.location,
+      highlights: [t.experience.codeby.h1, t.experience.codeby.h2, t.experience.codeby.h3],
+      tags: [...EXPERIENCE_TAGS.codeby],
+    },
+    {
+      company: "AllNftShop",
+      role: t.experience.allnftshop.role,
+      period: t.experience.allnftshop.period,
+      location: t.experience.allnftshop.location,
+      highlights: [
+        t.experience.allnftshop.h1,
+        t.experience.allnftshop.h2,
+        t.experience.allnftshop.h3,
+        t.experience.allnftshop.h4,
+      ],
+      tags: [...EXPERIENCE_TAGS.allnftshop],
     },
   ];
 }

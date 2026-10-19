@@ -10,6 +10,14 @@ const variants = {
     "border border-(--border-strong) bg-(--card-bg) text-foreground hover:bg-(--hover-bg)",
 } as const;
 
+/** Classes do botão, para reutilizar em next/link */
+export function buttonClassName(
+  variant: keyof typeof variants = "secondary",
+  className = ""
+) {
+  return `${base} ${variants[variant]} ${className}`;
+}
+
 type ButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   variant?: keyof typeof variants;
   children: ReactNode;
@@ -23,7 +31,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <a
-      className={`${base} ${variants[variant]} ${className}`}
+      className={buttonClassName(variant, className)}
       {...props}
     >
       {children}

@@ -6,6 +6,7 @@ import { Hero } from "./components/sections/Hero";
 import { StatsSection } from "./components/sections/StatsSection";
 import { AboutSection } from "./components/sections/AboutSection";
 import { ExperienceSection } from "./components/sections/ExperienceSection";
+import { ProjectsSection } from "./components/sections/ProjectsSection";
 import { SkillsSection } from "./components/sections/SkillsSection";
 import { ContactSection } from "./components/sections/ContactSection";
 import { Footer } from "./components/sections/Footer";
@@ -13,7 +14,7 @@ import { usePortfolioContent } from "./hooks/usePortfolioContent";
 import { SKILLS_LIST } from "./data/portfolioData";
 
 export default function Home() {
-  const { t, navLinks, stats, experiences } = usePortfolioContent();
+  const { t, navLinks, stats, experiences, projects } = usePortfolioContent();
 
   return (
     <div className="min-h-screen bg-background">
@@ -34,6 +35,15 @@ export default function Home() {
             label={t.experience.label}
             title={t.experience.title}
             experiences={experiences}
+          />
+          <ProjectsSection
+            label={t.projects.label}
+            title={t.projects.title}
+            subtitle={t.projects.subtitle}
+            railLabel={t.projects.ecosystemTitle}
+            openSiteLabel={t.projects.openSite}
+            viewCaseLabel={t.projects.viewCase}
+            projects={projects}
           />
           <SkillsSection
             label={t.skills.label}

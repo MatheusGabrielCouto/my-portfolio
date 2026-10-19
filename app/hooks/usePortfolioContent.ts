@@ -7,6 +7,7 @@ import {
   buildNavLinks,
   buildStats,
   buildExperiences,
+  buildProjects,
 } from "../data/portfolioData";
 
 export function usePortfolioContent() {
@@ -19,6 +20,7 @@ export function usePortfolioContent() {
       navLinks: buildNavLinks(t),
       stats: buildStats(t),
       experiences: buildExperiences(t),
+      projects: buildProjects(t),
     };
   }, [locale]);
 }

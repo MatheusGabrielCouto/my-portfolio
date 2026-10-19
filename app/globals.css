@@ -18,6 +18,9 @@
   --hero-name-to: #a1a1aa;
   --accent: #22d3ee;
   --accent-muted: #0891b2;
+  --frame-bg: #131317;
+  --frame-bar: #1c1c22;
+  --frame-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.85);
 }
 
 [data-theme="light"] {
@@ -37,6 +40,9 @@
   --hero-name-to: #52525b;
   --accent: #0891b2;
   --accent-muted: #0e7490;
+  --frame-bg: #f4f4f5;
+  --frame-bar: #e8e8ec;
+  --frame-shadow: 0 40px 80px -30px rgba(24, 24, 27, 0.35);
 }
 
 @theme inline {
@@ -86,4 +92,19 @@ body {
 
 [data-theme="light"] ::selection {
   color: #fafafa;
+}
+
+/* Barra de progresso do trilho de projetos (avança sozinha, pausa no hover) */
+@keyframes rail-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.rail-progress {
+  transform-origin: left center;
+  animation: rail-progress var(--rail-duration, 7s) linear forwards;
 }

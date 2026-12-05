@@ -61,11 +61,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <div className="portfolio-content" inert={loading}>
         <StaggeredMenu
           items={items}
-          socials={[
-            { label: "GitHub", href: CONTACT_LINKS.github },
-            { label: "LinkedIn", href: CONTACT_LINKS.linkedin },
-          ]}
-          socialTitle={t.nav.socials}
+          contact={{
+            note: t.contact.subtitle,
+            email: CONTACT_LINKS.email.replace("mailto:", ""),
+            github: CONTACT_LINKS.github,
+            linkedin: CONTACT_LINKS.linkedin,
+            cv: CONTACT_LINKS.cvPdf,
+            cvLabel: t.nav.downloadCv,
+          }}
+          currentPath={pathname}
           openLabel="Menu"
           closeLabel={t.nav.close}
           languageLabel={t.nav.language}

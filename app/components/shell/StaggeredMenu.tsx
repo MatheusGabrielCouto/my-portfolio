@@ -2,15 +2,16 @@
 
 import { AnimatePresence, motion, type Transition } from "framer-motion";
 import Link from "next/link";
-import { useCallback, useEffect, useState, type MouseEvent } from "react";
-import { Globe } from "../ui/Icons";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { ArrowRight, ArrowUpRight, GitHub, Globe, LinkedIn } from "../ui/Icons";
+import { MenuPreview } from "./MenuPreview";
 
 type Item = { id: string; label: string };
 
 type Props = {
   items: Item[];
-  socials: { label: string; href: string }[];
-  socialTitle: string;
+  contact: { note: string; email: string; github: string; linkedin: string; cv: string; cvLabel: string };
+  currentPath: string;
   openLabel: string;
   closeLabel: string;
   languageLabel: string;
@@ -29,8 +30,8 @@ const slide = (delay: number, duration: number) => ({
 
 export function StaggeredMenu({
   items,
-  socials,
-  socialTitle,
+  contact,
+  currentPath,
   openLabel,
   closeLabel,
   languageLabel,
@@ -40,7 +41,42 @@ export function StaggeredMenu({
 }: Props) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [current, setCurrent] = useState("inicio");
+  const [pointed, setPointed] = useState("inicio");
+  const toggle = useRef<HTMLButtonElement>(null);
   const close = useCallback(() => setOpen(false), []);
+
+  const toggleMenu = () => {
+    if (!open) {
+      // Marca a seção que está na tela no momento em que o menu abre.
+      let id = currentPath.startsWith("/projetos") ? "projetos" : "inicio";
+      if (currentPath === "/") {
+        let best = -Infinity;
+        for (const item of items) {
+          const top = document.getElementById(item.id)?.getBoundingClientRect().top;
+          if (top !== undefined && top <= window.innerHeight * 0.4 && top > best) {
+            best = top;
+            id = item.id;
+          }
+        }
+      }
+      setCurrent(id);
+      setPointed(id);
+    }
+    setOpen(!open);
+  };
+
+  // Com o menu aberto, o Tab circula só entre o cabeçalho e o painel.
+  const trapFocus = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!open || e.key !== "Tab") return;
+    const nodes = [...e.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([tabindex='-1'])")];
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (e.shiftKey && document.activeElement === first) last.focus();
+    else if (!e.shiftKey && document.activeElement === last) first.focus();
+    else return;
+    e.preventDefault();
+  };
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 8);
@@ -51,7 +87,11 @@ export function StaggeredMenu({
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      close();
+      toggle.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, close]);
@@ -64,7 +104,7 @@ export function StaggeredMenu({
   };
 
   return (
-    <div className="menu" data-open={open || undefined}>
+    <div className="menu" data-open={open || undefined} onKeyDown={trapFocus}>
       <header className={`menu-header${scrolled ? " has-background" : ""}`}>
         <Link href="/" className="menu-logo" onClick={(e) => go(e, "inicio")}>
           <span className="menu-logo-mark">MG</span>
@@ -76,11 +116,12 @@ export function StaggeredMenu({
             {languageCode}
           </button>
           <button
+            ref={toggle}
             type="button"
             className="menu-toggle"
             aria-expanded={open}
             aria-controls="menu-panel"
-            onClick={() => setOpen((v) => !v)}
+            onClick={toggleMenu}
           >
             <span className="menu-toggle-text">
               <motion.span
@@ -118,8 +159,12 @@ export function StaggeredMenu({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             />
-            <motion.div className="menu-prelayer" style={{ background: "#555" }} {...slide(0, 0.5)} />
-            <motion.div className="menu-prelayer" style={{ background: "#999" }} {...slide(0.07, 0.5)} />
+            <MenuPreview
+              id={pointed}
+              number={String(items.findIndex((item) => item.id === pointed) + 1).padStart(2, "0")}
+            />
+            <motion.div className="menu-prelayer" style={{ background: "#1b1c22" }} {...slide(0, 0.5)} />
+            <motion.div className="menu-prelayer" style={{ background: "#2a2c34" }} {...slide(0.07, 0.5)} />
             <motion.aside id="menu-panel" className="menu-panel" {...slide(0.15, 0.65)}>
               <ul className="menu-list">
                 {items.map((item, i) => (
@@ -127,42 +172,55 @@ export function StaggeredMenu({
                     <motion.a
                       href={item.id === "inicio" ? "/" : `/#${item.id}`}
                       className="menu-item"
+                      aria-current={item.id === current ? "location" : undefined}
                       onClick={(e) => go(e, item.id)}
-                      initial={{ y: "140%", rotate: 10 }}
-                      animate={{ y: "0%", rotate: 0 }}
-                      transition={{ delay: 0.25 + i * 0.1, duration: 1, ease: power4 }}
+                      onPointerEnter={() => setPointed(item.id)}
+                      onFocus={() => setPointed(item.id)}
+                      initial={{ x: 60, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ delay: 0.28 + i * 0.06, duration: 0.7, ease: power4 }}
                     >
-                      {item.label}
-                      <motion.sup
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.35 + i * 0.08, duration: 0.6 }}
-                      >
+                      <span className="menu-item-number" aria-hidden>
                         {String(i + 1).padStart(2, "0")}
-                      </motion.sup>
+                      </span>
+                      <span className="menu-item-label">{item.label}</span>
+                      <ArrowRight size={28} />
                     </motion.a>
                   </li>
                 ))}
               </ul>
-              <div className="menu-socials">
-                <motion.h3 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.41, duration: 0.5 }}>
-                  {socialTitle}
-                </motion.h3>
+              <motion.div
+                className="menu-contact"
+                initial={{ y: 24, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.62, duration: 0.6, ease: power4 }}
+              >
+                <p>{contact.note}</p>
+                <a className="menu-email" href={`mailto:${contact.email}`}>
+                  <span>{contact.email}</span>
+                  <ArrowUpRight size={18} />
+                </a>
                 <ul>
-                  {socials.map((social, i) => (
-                    <motion.li
-                      key={social.label}
-                      initial={{ y: 25, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ delay: 0.45 + i * 0.08, duration: 0.55 }}
-                    >
-                      <a href={social.href} target="_blank" rel="noopener noreferrer">
-                        {social.label}
-                      </a>
-                    </motion.li>
-                  ))}
+                  <li>
+                    <a href={contact.github} target="_blank" rel="noopener noreferrer">
+                      <GitHub size={18} />
+                      GitHub
+                    </a>
+                  </li>
+                  <li>
+                    <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+                      <LinkedIn size={18} />
+                      LinkedIn
+                    </a>
+                  </li>
+                  <li>
+                    <a href={contact.cv} download>
+                      <ArrowUpRight size={18} />
+                      {contact.cvLabel}
+                    </a>
+                  </li>
                 </ul>
-              </div>
+              </motion.div>
             </motion.aside>
           </div>
         )}

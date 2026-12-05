@@ -7,7 +7,8 @@ const SIZE = 36;
 const CORNER = 12;
 const PADDING = 6;
 const SPIN_SECONDS = 2;
-const SELECTOR = ".cursor-target, a, button";
+// O fundo do menu é um botão do tamanho da tela: a mira não deve abraçá-lo.
+const SELECTOR = ".cursor-target, a, button:not(.menu-backdrop)";
 
 /** Cursor de mira: quatro cantos giram e abraçam links e botões. */
 export function TargetCursor() {

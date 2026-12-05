@@ -4,9 +4,14 @@ export const translations = {
       about: "Sobre",
       experience: "Experiência",
       projects: "Projetos",
-      skills: "Skills",
+      skills: "Habilidades",
       contact: "Contato",
       downloadCv: "Baixar CV",
+      home: "Início",
+      close: "Fechar",
+      socials: "Redes sociais",
+      language: "Trocar idioma",
+      loading: "Carregando...",
     },
     hero: {
       badge: "5+ anos · Fintech · Web & Mobile",
@@ -15,6 +20,8 @@ export const translations = {
       surname: "Pereira do Couto",
       role: "Engenheiro de Software",
       location: "Brasil · Remoto",
+      summary: "Há mais de 5 anos construindo produtos web e mobile para fintech, ERP e e‑commerce.",
+      live: "Produtos no ar",
       ctaExperience: "Ver experiência",
       ctaContact: "Contato",
       ctaDownloadCv: "Baixar CV",
@@ -27,13 +34,13 @@ export const translations = {
     },
     about: {
       label: "Sobre",
-      title: "Quem sou eu",
-      p1: "Engenheiro de Software com mais de 5 anos de experiência desenvolvendo aplicações web e mobile escaláveis nos setores de fintech, banking, ERP, e-commerce e plataformas cloud. Especializado em React, React Native, Next.js, TypeScript, Node.js, Kotlin e Swift, com forte expertise em segurança mobile, arquiteturas escaláveis e sistemas de alta performance.",
+      title: "Sobre mim",
+      p1: "**Engenheiro de Software** com mais de 5 anos de experiência desenvolvendo aplicações web e mobile escaláveis nos setores de fintech, banking, ERP, e-commerce e plataformas cloud. Especializado em React, React Native, Next.js, TypeScript, Node.js, Kotlin e Swift, com forte expertise em segurança mobile, arquiteturas escaláveis e sistemas de alta performance.",
       p2: "Liderei aplicações bancárias e de investimentos com mais de 30 mil usuários ativos e 50 mil downloads, com onboarding seguro, KYC e autenticação Passkeys/WebAuthn alinhada ao OWASP MASVS. Contribuí para plataformas corporativas e e-commerce com milhões de visualizações mensais e picos superiores a 120 mil usuários simultâneos, com experiência em AWS, CI/CD e sistemas seguros, altamente disponíveis e focados em performance e confiabilidade.",
     },
     experience: {
       label: "Carreira",
-      title: "Experiência profissional",
+      title: "Experiência",
       ica: {
         role: "Engenheiro de Software Sênior",
         period: "Abr 2021 – Mai 2026",
@@ -71,7 +78,7 @@ export const translations = {
     },
     projects: {
       label: "Projetos",
-      title: "Produtos que construí",
+      title: "Projetos",
       subtitle: "Seis produtos no ar, cada um com seu mundo. Navegue pelas telas e abra o case de cada um.",
       openSite: "Abrir site",
       openCustomerSite: "Abrir cardápio do cliente",
@@ -80,6 +87,7 @@ export const translations = {
       featuresTitle: "O que ele faz",
       galleryTitle: "Por dentro",
       mobileLabel: "Versão mobile",
+      zoom: "Ampliar tela",
       nextTitle: "Próximo projeto",
       prevTitle: "Projeto anterior",
       ecosystemTitle: "Todos os projetos",
@@ -88,12 +96,18 @@ export const translations = {
       platformLabel: "Plataforma",
       platformValue: "Web · Responsivo",
       screenLabel: "Tela",
+      aboutTitle: "Sobre o projeto",
+      technologiesTitle: "Destaques",
+      detailsTitle: "Detalhes",
+      previous: "Captura anterior",
+      next: "Próxima captura",
       access: {
         demo: "Conta demo pública",
         public: "Aberto ao público",
         login: "Acesso com login",
       },
       delivery: {
+        tags: ["SaaS", "Painel administrativo", "Cardápio online", "Passkeys"],
         category: "SaaS · Delivery",
         description: "SaaS de delivery em duas pontas: o painel do restaurante para gerir pedidos, mesas, cozinha e cardápio, e o Cardápio Online em que o cliente escolhe a cidade e pede.",
         highlights: [
@@ -105,6 +119,7 @@ export const translations = {
         screens: ["Dashboard", "Produtos", "Cupons", "Cardápio Online (cliente)"],
       },
       cinetrack: {
+        tags: ["Listas", "Calendário", "Recomendações"],
         category: "Web App · Entretenimento",
         description: "Organize filmes e séries em listas, acompanhe o progresso por temporada e descubra o que assistir a seguir. O CineTrack não reproduz nada: ele é o controle.",
         highlights: [
@@ -116,6 +131,7 @@ export const translations = {
         screens: ["Página inicial", "Os três estados", "Catálogo em alta"],
       },
       controleAnimal: {
+        tags: ["Adoções", "Doações", "Agenda"],
         category: "Sistema interno · ONG",
         description: "Sistema para uma ONG de proteção animal acompanhar a rotina da equipe e a história de cada animal, do resgate à adoção.",
         highlights: [
@@ -127,6 +143,7 @@ export const translations = {
         screens: ["Dashboard", "Animais", "Adoções"],
       },
       nexo: {
+        tags: ["Finanças", "Insights", "Modular"],
         category: "Web App · Finanças pessoais",
         description: "Um hub pessoal em que o financeiro é só mais um módulo, junto de estudos, rotinas e diário, tudo sob o mesmo login. O financeiro vai do extrato ao fechamento do mês.",
         highlights: [
@@ -138,6 +155,7 @@ export const translations = {
         screens: ["Início", "Insights", "Relatórios", "Simulador de parcelas"],
       },
       alicerce: {
+        tags: ["Dashboard", "FIIs", "Proventos"],
         category: "Dashboard · Investimentos",
         description: "Dashboard para acompanhar uma carteira de fundos imobiliários: aportes mensais, proventos e a distribuição entre os fundos. Cota por cota, você constrói o seu alicerce.",
         highlights: [
@@ -149,6 +167,7 @@ export const translations = {
         screens: ["Visão geral", "Carteira", "Proventos"],
       },
       englishLab: {
+        tags: ["FSRS", "Flashcards", "Importação do Anki"],
         category: "Plataforma · Educação",
         description: "Plataforma para aprender inglês do A1 ao C2, de um jeito leve. Tudo conectado: o que você lê vira o que você revisa.",
         highlights: [
@@ -161,11 +180,23 @@ export const translations = {
     },
     skills: {
       label: "Stack",
-      title: "Tecnologias",
+      title: "Habilidades",
+      groups: {
+        interface: "Interface",
+        mobile: "Mobile",
+        backend: "Back-end",
+        data: "Dados",
+        cloud: "Cloud e entrega",
+        security: "Segurança",
+      },
     },
     contact: {
       label: "Contato",
-      title: "Vamos conversar?",
+      title: "Entre em contato",
+      navigation: "Navegação",
+      copy: "Copiar e-mail",
+      copied: "E-mail copiado",
+      copyFailed: "Não foi possível copiar",
       subtitle: "Disponível para novos projetos e oportunidades.",
       email: "E-mail",
       phone: "Telefone",
@@ -181,6 +212,11 @@ export const translations = {
       skills: "Skills",
       contact: "Contact",
       downloadCv: "Download CV",
+      home: "Home",
+      close: "Close",
+      socials: "Social",
+      language: "Change language",
+      loading: "Loading...",
     },
     hero: {
       badge: "5+ years · Fintech · Web & Mobile",
@@ -189,6 +225,8 @@ export const translations = {
       surname: "Pereira do Couto",
       role: "Software Engineer",
       location: "Brazil · Remote",
+      summary: "Building web and mobile products for fintech, ERP and e‑commerce for over 5 years.",
+      live: "Live products",
       ctaExperience: "View experience",
       ctaContact: "Contact",
       ctaDownloadCv: "Download CV",
@@ -201,13 +239,13 @@ export const translations = {
     },
     about: {
       label: "About",
-      title: "Who I am",
-      p1: "Software Engineer with 5+ years of experience building scalable web and mobile applications across fintech, banking, ERP, e-commerce and cloud platforms. Specialized in React, React Native, Next.js, TypeScript, Node.js, Kotlin and Swift, with strong expertise in mobile security, scalable architectures and high-performance systems.",
+      title: "About me",
+      p1: "**Software Engineer** with 5+ years of experience building scalable web and mobile applications across fintech, banking, ERP, e-commerce and cloud platforms. Specialized in React, React Native, Next.js, TypeScript, Node.js, Kotlin and Swift, with strong expertise in mobile security, scalable architectures and high-performance systems.",
       p2: "Led banking and investment apps with 30k+ active users and 50k downloads, implementing secure onboarding, KYC and Passkeys/WebAuthn authentication aligned with OWASP MASVS. Contributed to enterprise and e-commerce platforms with millions of monthly views and peaks above 120k concurrent users, with experience in AWS, CI/CD and secure, highly available systems focused on performance and reliability.",
     },
     experience: {
       label: "Career",
-      title: "Professional experience",
+      title: "Experience",
       ica: {
         role: "Senior Software Engineer",
         period: "Apr 2021 – May 2026",
@@ -245,7 +283,7 @@ export const translations = {
     },
     projects: {
       label: "Projects",
-      title: "Products I built",
+      title: "Projects",
       subtitle: "Six live products, each with its own world. Browse the screens and open each case.",
       openSite: "Open site",
       openCustomerSite: "Open customer menu",
@@ -254,6 +292,7 @@ export const translations = {
       featuresTitle: "What it does",
       galleryTitle: "Inside",
       mobileLabel: "Mobile version",
+      zoom: "Enlarge screen",
       nextTitle: "Next project",
       prevTitle: "Previous project",
       ecosystemTitle: "All projects",
@@ -262,12 +301,18 @@ export const translations = {
       platformLabel: "Platform",
       platformValue: "Web · Responsive",
       screenLabel: "Screen",
+      aboutTitle: "About the project",
+      technologiesTitle: "Highlights",
+      detailsTitle: "Details",
+      previous: "Previous screenshot",
+      next: "Next screenshot",
       access: {
         demo: "Public demo account",
         public: "Open to the public",
         login: "Login required",
       },
       delivery: {
+        tags: ["SaaS", "Admin Panel", "Online Menu", "Passkeys"],
         category: "SaaS · Delivery",
         description: "A two-sided delivery SaaS: the restaurant panel to manage orders, tables, kitchen and menu, and the Online Menu where customers pick a city and order.",
         highlights: [
@@ -279,6 +324,7 @@ export const translations = {
         screens: ["Dashboard", "Products", "Coupons", "Online menu (customer)"],
       },
       cinetrack: {
+        tags: ["Watchlist", "Calendar", "Recommendations"],
         category: "Web App · Entertainment",
         description: "Organize movies and series into lists, track progress by season and find what to watch next. CineTrack plays nothing: it is the remote control.",
         highlights: [
@@ -290,6 +336,7 @@ export const translations = {
         screens: ["Home", "The three states", "Trending catalog"],
       },
       controleAnimal: {
+        tags: ["Adoptions", "Donations", "Agenda"],
         category: "Internal system · NGO",
         description: "System for an animal-rescue NGO to track the team's routine and each animal's story, from rescue to adoption.",
         highlights: [
@@ -301,6 +348,7 @@ export const translations = {
         screens: ["Dashboard", "Animals", "Adoptions"],
       },
       nexo: {
+        tags: ["Finance", "Insights", "Modular"],
         category: "Web App · Personal finance",
         description: "A personal hub where finance is just one more module, next to studies, routines and a journal, all under the same login. Finance goes from the statement to the monthly close.",
         highlights: [
@@ -312,6 +360,7 @@ export const translations = {
         screens: ["Home", "Insights", "Reports", "Installment simulator"],
       },
       alicerce: {
+        tags: ["Dashboard", "FIIs", "Dividends"],
         category: "Dashboard · Investments",
         description: "Dashboard to track a real estate fund portfolio: monthly contributions, dividends and allocation across funds. Share by share, you build your foundation.",
         highlights: [
@@ -323,6 +372,7 @@ export const translations = {
         screens: ["Overview", "Portfolio", "Dividends"],
       },
       englishLab: {
+        tags: ["FSRS", "Flashcards", "Anki import"],
         category: "Platform · Education",
         description: "Platform to learn English from A1 to C2 in a light way. Everything connected: what you read becomes what you review.",
         highlights: [
@@ -335,11 +385,23 @@ export const translations = {
     },
     skills: {
       label: "Stack",
-      title: "Technologies",
+      title: "Skills",
+      groups: {
+        interface: "Interface",
+        mobile: "Mobile",
+        backend: "Back-end",
+        data: "Data",
+        cloud: "Cloud and delivery",
+        security: "Security",
+      },
     },
     contact: {
       label: "Contact",
-      title: "Let's talk?",
+      title: "Get in touch",
+      navigation: "Navigation",
+      copy: "Copy email",
+      copied: "Email copied",
+      copyFailed: "Could not copy",
       subtitle: "Available for new projects and opportunities.",
       email: "Email",
       phone: "Phone",

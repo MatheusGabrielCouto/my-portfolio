@@ -1,11 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { AnimatedSection } from "../AnimatedSection";
-import { SectionHeader } from "../ui/SectionHeader";
+import { useEffect, useRef } from "react";
 import { SECTION_IDS } from "../../data/portfolioData";
+import { clamp, prefersReducedMotion } from "../../lib/motion";
+import { ScrollReveal } from "../fx/ScrollReveal";
 
-export type ExperienceItem = {
+type Experience = {
   company: string;
   role: string;
   period: string;
@@ -14,62 +14,66 @@ export type ExperienceItem = {
   tags: string[];
 };
 
-type ExperienceSectionProps = {
-  label: string;
-  title: string;
-  experiences: ExperienceItem[];
-};
+export function ExperienceSection({ title, experiences }: { title: string; experiences: Experience[] }) {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
 
-export function ExperienceSection({
-  label,
-  title,
-  experiences,
-}: ExperienceSectionProps) {
+  useEffect(() => {
+    const timeline = timelineRef.current;
+    const bar = progressRef.current;
+    if (!timeline || !bar || prefersReducedMotion()) return;
+    const update = () => {
+      const rect = timeline.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // De "topo entra na tela" até "fim passa pelo meio".
+      const p = clamp((vh - rect.top) / (rect.height + vh / 2));
+      bar.style.transform = `scaleY(${p})`;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   return (
-    <section id={SECTION_IDS.experience} className="border-t border-(--border) px-4 py-16 sm:px-6 sm:py-20 lg:py-24 lg:px-8">
-      <div className="mx-auto max-w-4xl">
-        <AnimatedSection>
-          <SectionHeader label={label} title={title} />
-        </AnimatedSection>
-        <div className="mt-10 space-y-6 sm:mt-14 sm:space-y-8">
-          {experiences.map((exp, i) => (
-            <AnimatedSection key={exp.company} delay={i * 0.1}>
-              <motion.article
-                className="group rounded-xl border border-(--border) bg-(--card-bg) p-4 transition-colors hover:bg-(--card-hover) sm:p-6 lg:p-8"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
-                  <div>
-                    <h3 className="text-lg font-semibold text-foreground sm:text-xl md:text-2xl">
-                      {exp.company}
-                    </h3>
-                    <p className="mt-0.5 font-mono text-xs text-(--muted)">{exp.role}</p>
-                    <p className="mt-0.5 text-xs text-(--muted) sm:text-sm">
-                      {exp.period} · {exp.location}
-                    </p>
-                  </div>
-                </div>
-                <ul className="mt-4 space-y-2 sm:mt-6 sm:space-y-2.5">
-                  {exp.highlights.map((item, j) => (
-                    <li key={j} className="flex gap-2.5 text-sm text-(--muted) sm:gap-3 sm:text-[15px]">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-foreground/40" />
-                      <span>{item}</span>
-                    </li>
+    <section id={SECTION_IDS.experience} className="portfolio-section" aria-labelledby="experience-title">
+      <div className="section-inner">
+      <ScrollReveal as="h2" id="experience-title" className="section-title" text={title} />
+      <div ref={timelineRef} className="experience-timeline">
+        <div className="timeline-track" aria-hidden>
+          <div ref={progressRef} className="timeline-progress" />
+        </div>
+        {experiences.map((exp) => (
+          <article key={`${exp.company}-${exp.role}`} className="timeline-entry">
+            <div className="timeline-date">
+              <span className="timeline-dot" aria-hidden />
+              <time>{exp.period}</time>
+            </div>
+            <div className="framed-panel experience-company">
+              <header>
+                <p className="career-place">{exp.company}</p>
+                <h3>{exp.role}</h3>
+                <p className="career-location">{exp.location}</p>
+              </header>
+              <div>
+                <ul className="experience-highlights">
+                  {exp.highlights.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2">
+                <ul className="tag-list">
                   {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md border border-(--border) bg-(--card-bg) px-2.5 py-1 font-mono text-xs text-(--muted)"
-                    >
-                      {tag}
-                    </span>
+                    <li key={tag}>{tag}</li>
                   ))}
-                </div>
-              </motion.article>
-            </AnimatedSection>
-          ))}
-        </div>
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
       </div>
     </section>
   );

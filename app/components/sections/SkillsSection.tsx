@@ -1,34 +1,67 @@
-"use client";
+import { type CSSProperties } from "react";
+import { LOGOS, visibleColor } from "../../data/skillLogos";
+import { SECTION_IDS, SKILL_GROUPS } from "../../data/portfolioData";
+import { ScrollReveal } from "../fx/ScrollReveal";
+import { CloudIcon, CodeIcon, DatabaseIcon, MobileIcon, ServerIcon, ShieldIcon } from "../ui/Icons";
 
-import { motion } from "framer-motion";
-import { AnimatedSection, StaggerChildren, staggerItemVariants } from "../AnimatedSection";
-import { SectionHeader } from "../ui/SectionHeader";
-import { SECTION_IDS } from "../../data/portfolioData";
+const CATEGORIES = [
+  {
+    Icon: MobileIcon,
+    color: "#61dafb",
+    skills: ["React Native", "Kotlin", "Swift", "EAS Build", "CodePush"],
+  },
+  {
+    Icon: ServerIcon,
+    color: "#8cc84b",
+    skills: ["Node.js", "NestJS", "Fastify", "REST APIs", "GraphQL"],
+  },
+  { Icon: DatabaseIcon, color: "#60a5fa", skills: ["PostgreSQL", "Prisma"] },
+  { Icon: CloudIcon, color: "#f59e0b", skills: ["AWS", "Kubernetes", "GitHub Actions", "CI/CD"] },
+  { Icon: ShieldIcon, color: "#34d399", skills: ["SSL Pinning", "OWASP MASVS", "WebAuthn"] },
+];
 
-type SkillsSectionProps = {
-  label: string;
+type Props = {
   title: string;
-  skills: readonly string[];
+  groups: Record<(typeof SKILL_GROUPS)[number]["key"], string>;
 };
 
-export function SkillsSection({ label, title, skills }: SkillsSectionProps) {
+function Skill({ name }: { name: string }) {
+  const category = CATEGORIES.find((c) => c.skills.includes(name));
+  const Icon = category?.Icon ?? CodeIcon;
+  const logo = LOGOS[name];
+  const color = logo ? visibleColor(logo.hex) : (category?.color ?? "#a78bfa");
+
   return (
-    <section id={SECTION_IDS.skills} className="border-t border-(--border) px-4 py-16 sm:px-6 sm:py-20 lg:py-24 lg:px-8">
-      <div className="mx-auto max-w-4xl">
-        <AnimatedSection>
-          <SectionHeader label={label} title={title} />
-        </AnimatedSection>
-        <StaggerChildren className="mt-8 flex flex-wrap gap-2 sm:mt-10">
-          {skills.map((skill) => (
-            <motion.span
-              key={skill}
-              variants={staggerItemVariants}
-              className="min-h-[44px] flex items-center justify-center rounded-full border border-(--border) bg-(--card-bg) px-3 py-2.5 text-xs text-(--muted) transition-colors hover:border-(--border-strong) hover:bg-(--hover-bg) hover:text-foreground sm:px-4 sm:py-2 sm:text-sm"
-            >
-              {skill}
-            </motion.span>
+    <li className="cursor-target" style={{ "--skill-color": color } as CSSProperties}>
+      {logo ? (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+          <path d={logo.path} />
+        </svg>
+      ) : (
+        <Icon />
+      )}
+      <span>{name}</span>
+    </li>
+  );
+}
+
+export function SkillsSection({ title, groups }: Props) {
+  return (
+    <section id={SECTION_IDS.skills} className="portfolio-section skills-section" aria-labelledby="skills-title">
+      <div className="section-inner">
+        <ScrollReveal as="h2" id="skills-title" className="section-title" text={title} />
+        <div className="skill-groups">
+          {SKILL_GROUPS.map((group) => (
+            <div key={group.key} className="skill-group">
+              <h3>{groups[group.key]}</h3>
+              <ul>
+                {group.skills.map((skill) => (
+                  <Skill key={skill} name={skill} />
+                ))}
+              </ul>
+            </div>
           ))}
-        </StaggerChildren>
+        </div>
       </div>
     </section>
   );

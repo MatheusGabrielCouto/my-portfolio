@@ -9,33 +9,14 @@ export const SECTION_IDS = {
   contact: "contato",
 } as const;
 
-/** Lista de tecnologias (sem tradução) */
-export const SKILLS_LIST = [
-  "React",
-  "Next.js",
-  "React Native",
-  "TypeScript",
-  "JavaScript",
-  "Redux",
-  "Node.js",
-  "NestJS",
-  "Fastify",
-  "REST APIs",
-  "GraphQL",
-  "PostgreSQL",
-  "Prisma",
-  "Kotlin",
-  "Swift",
-  "AWS",
-  "Kubernetes",
-  "GitHub Actions",
-  "CI/CD",
-  "EAS Build",
-  "CodePush",
-  "VTEX IO",
-  "SSL Pinning",
-  "OWASP MASVS",
-  "WebAuthn",
+/** Tecnologias por área (os nomes das áreas ficam nas traduções) */
+export const SKILL_GROUPS = [
+  { key: "interface", skills: ["React", "Next.js", "TypeScript", "JavaScript", "Redux", "VTEX IO"] },
+  { key: "mobile", skills: ["React Native", "Kotlin", "Swift", "EAS Build", "CodePush"] },
+  { key: "backend", skills: ["Node.js", "NestJS", "Fastify", "REST APIs", "GraphQL"] },
+  { key: "data", skills: ["PostgreSQL", "Prisma"] },
+  { key: "cloud", skills: ["AWS", "Kubernetes", "GitHub Actions", "CI/CD"] },
+  { key: "security", skills: ["SSL Pinning", "OWASP MASVS", "WebAuthn"] },
 ] as const;
 
 /** Tags por experiência (não traduzidas) */
@@ -60,7 +41,7 @@ export const EXPERIENCE_TAGS = {
 /** Tipo de acesso ao projeto publicado */
 export type ProjectAccess = "demo" | "public" | "login";
 
-/** Projetos: identidade, prints e metadados (não traduzidos) */
+/** Projetos: identidade, prints e metadados (os textos ficam nas traduções) */
 export const PROJECTS = [
   {
     key: "delivery",
@@ -74,7 +55,6 @@ export const PROJECTS = [
       url: "https://delivery.kodexasystems.com/",
       domain: "delivery.kodexasystems.com",
     },
-    tags: ["SaaS", "Admin Panel", "Online Menu", "Passkeys"],
     screens: [
       { src: "/projects/delivery/dashboard.webp" },
       { src: "/projects/delivery/produtos.webp" },
@@ -91,7 +71,6 @@ export const PROJECTS = [
     domain: "cinetrack.kodexasystems.com",
     accent: "#e11d2e",
     access: "public",
-    tags: ["Watchlist", "Calendar", "Recommendations"],
     screens: [
       { src: "/projects/cinetrack/d1.webp" },
       { src: "/projects/cinetrack/d2.webp" },
@@ -107,7 +86,6 @@ export const PROJECTS = [
     domain: "controle-animal-front.vercel.app",
     accent: "#ea580c",
     access: "demo",
-    tags: ["Adoptions", "Donations", "Agenda"],
     screens: [
       { src: "/projects/animal/d1.webp" },
       { src: "/projects/animal/d2.webp" },
@@ -123,7 +101,6 @@ export const PROJECTS = [
     domain: "financeiro.kodexasystems.com",
     accent: "#7c5cf0",
     access: "login",
-    tags: ["Finance", "Insights", "Modular"],
     screens: [
       { src: "/projects/nexo/inicio.webp" },
       { src: "/projects/nexo/insights.webp" },
@@ -140,7 +117,6 @@ export const PROJECTS = [
     domain: "alicerce-eta.vercel.app",
     accent: "#f59e0b",
     access: "demo",
-    tags: ["Dashboard", "FIIs", "Dividends"],
     screens: [
       { src: "/projects/alicerce/d1.webp" },
       { src: "/projects/alicerce/d2.webp" },
@@ -156,7 +132,6 @@ export const PROJECTS = [
     domain: "english.kodexasystems.com",
     accent: "#22a85a",
     access: "public",
-    tags: ["FSRS", "Flashcards", "Anki import"],
     screens: [{ src: "/projects/english/d1.webp" }, { src: "/projects/english/d2.webp" }],
     mobile: "/projects/english/m1.webp",
   },
@@ -202,7 +177,7 @@ export function buildProjects(t: TranslationLocale) {
       url: project.url,
       domain: project.domain,
       accent: project.accent,
-      tags: [...project.tags],
+      tags: [...copy.tags] as string[],
       mobile: project.mobile,
       category: copy.category,
       description: copy.description,

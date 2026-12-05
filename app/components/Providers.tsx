@@ -1,15 +1,13 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { ThemeProvider } from "../contexts/ThemeContext";
 import { LocaleProvider } from "../contexts/LocaleContext";
+import { SiteShell } from "./shell/SiteShell";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider>
-      <LocaleProvider>
-        {children}
-      </LocaleProvider>
-    </ThemeProvider>
+    <LocaleProvider>
+      <SiteShell>{children}</SiteShell>
+    </LocaleProvider>
   );
 }
